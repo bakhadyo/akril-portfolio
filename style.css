@@ -72,10 +72,39 @@ summary::-webkit-details-marker { display: none; }
 
 /* Hero */
 .hero { text-align: center; padding-block: clamp(88px, 14vw, 184px); }
+.hero:has(.sky) { padding-top: 32px; }
 .hero h1 { max-width: 19ch; margin-inline: auto; }
 .hero .lead { margin: 28px auto 40px; }
 .hero .actions { justify-content: center; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Clouds dropping energy drinks. Cans sit behind the clouds and fade out above the headline. */
+.sky { display: grid; justify-items: center; margin-bottom: 24px; }
+.sky svg { width: min(600px, 100%); height: auto; overflow: visible; }
+.cloud { fill: var(--white); stroke: var(--ink); stroke-width: 2; animation: drift 7s ease-in-out infinite alternate; }
+.cloud:nth-of-type(even) { animation-delay: -4s; }
+.can { transform-origin: 0 0; rotate: 10deg; animation: fall 3.6s ease-in infinite; }
+.sky g:nth-of-type(even) .can { rotate: -12deg; }
+.sky g:nth-of-type(2) .can { animation-delay: -1.9s; }
+.sky g:nth-of-type(3) .can { animation-delay: -2.8s; }
+.sky g:nth-of-type(4) .can { animation-delay: -.9s; }
+.sky g:nth-of-type(5) .can { animation-delay: -1.4s; }
+.sky g:nth-of-type(6) .can { animation-delay: -3.2s; }
+.silver { fill: var(--line); }
+.paint { fill: var(--blue); }
+.bolt { fill: var(--white); stroke: var(--ink); }
+.edge { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.pause { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--soft); font: inherit; font-size: .85rem; cursor: pointer; }
+.paused use { animation-play-state: paused; }
+@media (hover: hover) { .pause:hover { color: var(--blue); } }
+@media (prefers-reduced-motion: reduce) { .pause { display: none; } }
+@keyframes drift { from { translate: -6px 0; } to { translate: 6px 0; } }
+@keyframes fall {
+  from { translate: 0 -75px; scale: .5; }
+  40% { scale: 1; }
+  75% { opacity: 1; }
+  to { translate: 0 45px; rotate: 50deg; opacity: 0; }
+}
 
 /* Sections */
 section { padding-block: clamp(64px, 9vw, 120px); }

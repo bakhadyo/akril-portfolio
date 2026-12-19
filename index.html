@@ -29,6 +29,29 @@
 <main id="top">
   <div class="hero">
     <div class="wrap">
+      <div class="sky">
+        <svg viewBox="0 0 600 240" aria-hidden="true">
+          <defs>
+            <g id="can" transform="translate(-14 -29)">
+              <path class="silver" d="M5 4h18l3 5v40l-3 5H5l-3-5V9z"/>
+              <path class="paint" d="M2 9h12v20L2 32zM14 29l12-3v23H14z"/>
+              <path class="bolt" d="M16 18 8 31h5l-1 10 8-13h-5z"/>
+              <path class="edge" d="M5 4h18l3 5v40l-3 5H5l-3-5V9zM2 9h24M2 49h24"/>
+            </g>
+            <path id="cloud" d="M28 64h76a22 22 0 0 0 3-44 32 32 0 0 0-60-8 22 22 0 0 0-26 14A19 19 0 0 0 28 64z"/>
+          </defs>
+          <g transform="translate(96 159)"><use class="can" href="#can"/></g>
+          <g transform="translate(146 159)"><use class="can" href="#can"/></g>
+          <g transform="translate(276 141)"><use class="can" href="#can"/></g>
+          <g transform="translate(326 141)"><use class="can" href="#can"/></g>
+          <g transform="translate(456 161)"><use class="can" href="#can"/></g>
+          <g transform="translate(506 161)"><use class="can" href="#can"/></g>
+          <use class="cloud" href="#cloud" x="50" y="44"/>
+          <use class="cloud" href="#cloud" x="236" y="26"/>
+          <use class="cloud" href="#cloud" x="418" y="46"/>
+        </svg>
+        <button type="button" class="pause">Pause animation</button>
+      </div>
       <h1>I’m Akril, an AWS certified computer science student looking for an internship.</h1>
       <p class="lead">I passed Cloud Practitioner and Solutions Architect Associate. Now I’m putting them to work, starting with a website for my grandma’s printing company.</p>
       <div class="actions">
@@ -147,6 +170,11 @@ const menu = document.querySelector('.menu');
 addEventListener('click', e => { if (!e.target.closest('.menu summary')) menu.open = false; });
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+});
+
+document.querySelector('.pause').addEventListener('click', e => {
+  const paused = e.target.parentElement.classList.toggle('paused');
+  e.target.textContent = paused ? 'Play animation' : 'Pause animation';
 });
 </script>
 </body>

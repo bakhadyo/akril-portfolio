@@ -28,35 +28,26 @@
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
-      <div class="sky">
-        <svg viewBox="0 0 600 240" aria-hidden="true">
-          <defs>
-            <g id="can" transform="translate(-14 -29)">
-              <path class="silver" d="M5 4h18l3 5v40l-3 5H5l-3-5V9z"/>
-              <path class="paint" d="M2 9h12v20L2 32zM14 29l12-3v23H14z"/>
-              <path class="bolt" d="M16 18 8 31h5l-1 10 8-13h-5z"/>
-              <path class="edge" d="M5 4h18l3 5v40l-3 5H5l-3-5V9zM2 9h24M2 49h24"/>
-            </g>
-            <path id="cloud" d="M28 64h76a22 22 0 0 0 3-44 32 32 0 0 0-60-8 22 22 0 0 0-26 14A19 19 0 0 0 28 64z"/>
-          </defs>
-          <g transform="translate(96 159)"><use class="can" href="#can"/></g>
-          <g transform="translate(146 159)"><use class="can" href="#can"/></g>
-          <g transform="translate(276 141)"><use class="can" href="#can"/></g>
-          <g transform="translate(326 141)"><use class="can" href="#can"/></g>
-          <g transform="translate(456 161)"><use class="can" href="#can"/></g>
-          <g transform="translate(506 161)"><use class="can" href="#can"/></g>
-          <use class="cloud" href="#cloud" x="50" y="44"/>
-          <use class="cloud" href="#cloud" x="236" y="26"/>
-          <use class="cloud" href="#cloud" x="418" y="46"/>
-        </svg>
-        <button type="button" class="pause">Pause animation</button>
-      </div>
+    <div class="wrap split">
+      <div>
       <h1>I’m Akril, an AWS certified computer science student looking for an internship.</h1>
       <p class="lead">I passed Cloud Practitioner and Solutions Architect Associate. Now I’m putting them to work, starting with a website for my grandma’s printing company.</p>
       <div class="actions">
         <a class="btn" href="cv.html">View my CV</a>
         <a class="btn line" href="#projects">See projects</a>
+      </div>
+      </div>
+      <div class="press">
+        <div class="printer" aria-hidden="true">
+          <img src="printer.png" alt="" width="1080" height="618">
+          <div class="tray">
+            <div class="sheet"><small>AWS certified</small><b>Solutions Architect Associate</b></div>
+            <div class="sheet"><small>Up next</small><b>Prattville Printing website</b></div>
+            <div class="sheet"><small>Planned</small><b>Self-healing web app</b></div>
+            <div class="sheet"><small>Planned</small><b>AWS cost and security watchdog</b></div>
+          </div>
+        </div>
+        <button type="button" class="pause">Pause animation</button>
       </div>
     </div>
   </div>
@@ -68,53 +59,53 @@
         <p class="lead">I’m building these next. Each entry shows the plan, and I’ll add the live link and code as each one ships.</p>
       </div>
 
-      <details class="drop" open>
-        <summary><h3>Prattville Printing website</h3><span class="status">Up next</span><span class="chev"></span></summary>
-        <div class="project">
-          <div>
-            <p>A new website for my grandma’s printing company. Customers will be able to see what the shop prints, then send a quote request with their artwork attached.</p>
-            <p class="soft">It’s serverless, so the shop won’t have a server to maintain and running costs should stay low.</p>
-          </div>
-          <ul class="path">
-            <li><b>Route 53 and CloudFront</b> for the domain, HTTPS and fast delivery</li>
-            <li><b>S3</b> for the site files and private artwork uploads</li>
-            <li><b>API Gateway and Lambda</b> to handle quote requests</li>
-            <li><b>DynamoDB and SES</b> to save each request and email the shop</li>
-          </ul>
+      <div class="tabs" role="tablist" aria-label="Projects" hidden>
+        <button type="button" role="tab" id="tab-1" aria-controls="project-1"><span aria-hidden="true">01</span>Prattville Printing website</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="project-2"><span aria-hidden="true">02</span>Self-healing web app</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="project-3"><span aria-hidden="true">03</span>AWS cost and security watchdog</button>
+      </div>
+      <article class="project" id="project-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+        <ul class="path" aria-label="AWS plan">
+          <li><b>Route 53 and CloudFront</b> for the domain, HTTPS and fast delivery</li>
+          <li><b>S3</b> for the site files and private artwork uploads</li>
+          <li><b>API Gateway and Lambda</b> to handle quote requests</li>
+          <li><b>DynamoDB and SES</b> to save each request and email the shop</li>
+        </ul>
+        <div>
+          <span class="status">Up next</span>
+          <h3>Prattville Printing website</h3>
+          <p>A new website for my grandma’s printing company. Customers will be able to see what the shop prints, then send a quote request with their artwork attached.</p>
+          <p class="soft">It’s serverless, so the shop won’t have a server to maintain and running costs should stay low.</p>
         </div>
-      </details>
-
-      <details class="drop">
-        <summary><h3>Self-healing web app</h3><span class="status">Planned</span><span class="chev"></span></summary>
-        <div class="project">
-          <div>
-            <p>A three-tier web app spread across two Availability Zones. I’ll shut down a server on purpose and record how the system recovers.</p>
-            <p class="soft">Everything will be written in Terraform, so the whole environment can be created and removed with one command.</p>
-          </div>
-          <ul class="path">
-            <li><b>VPC</b> with public and private subnets</li>
-            <li><b>Load balancer and Auto Scaling</b> to replace failed servers</li>
-            <li><b>RDS Multi-AZ</b> for a database with a standby copy</li>
-            <li><b>CloudWatch</b> for alarms and recovery measurements</li>
-          </ul>
+      </article>
+      <article class="project" id="project-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+        <ul class="path" aria-label="AWS plan">
+          <li><b>VPC</b> with public and private subnets</li>
+          <li><b>Load balancer and Auto Scaling</b> to replace failed servers</li>
+          <li><b>RDS Multi-AZ</b> for a database with a standby copy</li>
+          <li><b>CloudWatch</b> for alarms and recovery measurements</li>
+        </ul>
+        <div>
+          <span class="status">Planned</span>
+          <h3>Self-healing web app</h3>
+          <p>A three-tier web app spread across two Availability Zones. I’ll shut down a server on purpose and record how the system recovers.</p>
+          <p class="soft">Everything will be written in Terraform, so the whole environment can be created and removed with one command.</p>
         </div>
-      </details>
-
-      <details class="drop">
-        <summary><h3>AWS cost and security watchdog</h3><span class="status">Planned</span><span class="chev"></span></summary>
-        <div class="project">
-          <div>
-            <p>A daily check of an AWS account that looks for wasted money and risky settings, then emails a short report.</p>
-            <p class="soft">It will look for unattached disks, public storage buckets, security groups open to the internet and unusual spending.</p>
-          </div>
-          <ul class="path">
-            <li><b>EventBridge</b> to start the check every morning</li>
-            <li><b>Lambda with Python</b> to inspect the account</li>
-            <li><b>IAM</b> role limited to read-only access</li>
-            <li><b>SNS and GitHub Actions</b> for email alerts and automated deploys</li>
-          </ul>
+      </article>
+      <article class="project" id="project-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+        <ul class="path" aria-label="AWS plan">
+          <li><b>EventBridge</b> to start the check every morning</li>
+          <li><b>Lambda with Python</b> to inspect the account</li>
+          <li><b>IAM</b> role limited to read-only access</li>
+          <li><b>SNS and GitHub Actions</b> for email alerts and automated deploys</li>
+        </ul>
+        <div>
+          <span class="status">Planned</span>
+          <h3>AWS cost and security watchdog</h3>
+          <p>A daily check of an AWS account that looks for wasted money and risky settings, then emails a short report.</p>
+          <p class="soft">It will look for unattached disks, public storage buckets, security groups open to the internet and unusual spending.</p>
         </div>
-      </details>
+      </article>
     </div>
   </section>
 
@@ -145,7 +136,7 @@
     </div>
   </section>
 
-  <section id="education" style="padding-top:0">
+  <section id="education">
     <div class="wrap rise">
       <div class="head"><h2>Education</h2></div>
       <div class="school"><p class="soft">Master’s</p><div><h3>MSc Computer Science</h3><p class="soft">Troy University</p></div></div>
@@ -176,6 +167,24 @@ document.querySelector('.pause').addEventListener('click', e => {
   const paused = e.target.parentElement.classList.toggle('paused');
   e.target.textContent = paused ? 'Play animation' : 'Pause animation';
 });
+
+// Project tabs. Without JavaScript the tabs stay hidden and every project shows.
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const select = tab => tabs.forEach(t => {
+  const on = t === tab;
+  t.ariaSelected = on;
+  t.tabIndex = on ? 0 : -1;
+  document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+});
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => select(tab));
+  tab.addEventListener('keydown', e => {
+    const next = { ArrowLeft: tabs.at(i - 1), ArrowRight: tabs[(i + 1) % tabs.length], Home: tabs[0], End: tabs.at(-1) }[e.key];
+    if (next) { e.preventDefault(); select(next); next.focus(); }
+  });
+});
+select(tabs[0]);
+tabs[0].parentElement.hidden = false;
 </script>
 </body>
 </html>
